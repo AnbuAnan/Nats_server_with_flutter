@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Trust user-installed certificates (for development with self-signed certs) -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+
+    <!-- Specific domain config for your NATS server -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">172.20.10.4</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+            <certificates src="@raw/server_cert"/>
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
